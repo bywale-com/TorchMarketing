@@ -1,0 +1,448 @@
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torch Marketing | The Heights Dubai</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Iconify -->
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+<!-- GSAP / Lenis -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+/* --- CORE --- */
+:root {
+--c-bg: #E3E1DC;
+--c-dark: #0F1216; /* Slightly bluer dark for evening feel */
+--c-accent: #8E7F70;
+--font-display: 'Syncopate', sans-serif;
+--font-body: 'Manrop another e', sans-serif;
+--font-serif: 'Playfair Display', serif;
+}
+body {
+background-color: var(--c-bg);
+color: var(--c-dark);
+font-family: var(--font-body);
+margin: 0;
+overflow: hidden; /* no scroll */
+cursor: auto;
+opacity: 0;
+}
+/* --- LAYOUT UTILS --- */
+.wrapper {
+position: relative;
+z-index: 10;
+background-color: var(--c-bg);
+box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+}
+/* --- TEXT REVEAL UTILS --- */
+.word-wrap {
+display: inline-block;
+overflow: hidden;
+vertical-align: top;
+padding-bottom: 0.1em;
+}
+.word-inner {
+display: inline-block;
+transform: translateY(110%);
+}
+/* --- PRELOADER --- */
+.loader {
+position: fixed;
+inset: 0;
+background: #000;
+z-index: 10000;
+display: flex;
+justify-content: center;
+align-items: center;
+color: #fff;
+}
+/* --- CARD STACK SECTION --- */
+.stack-section {
+padding: 10vh 0;
+background: var(--c-dark);
+color: #E3E1DC;
+position: relative;
+}
+.stack-container {
+width: 100%;
+max-width: 1400px;
+margin: 0 auto;
+position: relative;
+padding-bottom: 10vh;
+}
+.card-item {
+position: sticky;
+top: 10vh;
+height: 80vh;
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 5vh;
+}
+.card-inner {
+width: 90%;
+height: 100%;
+background: #1a1a1a;
+border: 1px solid rgba(255,255,255,0.1);
+position: relative;
+overflow: hidden;
+display: grid;
+grid-template-columns: 1fr 1.2fr;
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+.card-content {
+padding: 4rem;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+background: #1a1a1a;
+z-index: 2;
+}
+.card-img-wrap {
+position: relative;
+width: 100%;
+height: 100%;
+overflow: hidden;
+}
+.card-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 1.5s ease;
+}
+.card-inner:hover .card-img {
+transform: scale(1.05);
+}
+@media (max-width: 768px) {
+.card-inner { grid-template-columns: 1fr; }
+.card-item { top: 5vh; height: 85vh; }
+.card-img-wrap { height: 40%; order: -1; }
+.card-content { padding: 2rem; }
+.hero-text { font-size: 15vw; }
+}
+/* --- FOOTER REVEAL --- */
+.footer-sticky {
+position: fixed;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 100vh;
+z-index: 1;
+background: #0f0f0f;
+color: #fff;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+/* --- TYPOGRAPHY --- */
+.display { font-family: var(--font-display); }
+.serif-display { font-family: var(--font-serif); }
+/* --- NOISE --- */
+.noise-overlay {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 9000;
+opacity: 0.04;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+}
+/* --- CUSTOM BUTTONS --- */
+.btn-line {
+position: relative;
+padding-bottom: 2px;
+}
+.btn-line::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 1px;
+background: currentColor;
+transform: scaleX(1);
+transform-origin: right;
+transition: transform 0.4s ease;
+}
+.btn-line:hover::after {
+transform: scaleX(0);
+transform-origin: left;
+}
+/* --- HIGHLIGHT (yellow-gold block) --- */
+.text-highlight {
+color: #1a1510;
+padding: 0.2em 0.5em;
+display: inline;
+}
+.font-logo { font-family: 'Zen Dots', sans-serif; }
+.tm-sup { font-size: 0.5em; vertical-align: super; font-family: inherit; }
+</style>
+<link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap">
+<link id="all-fonts-link-font-syncopate" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&amp;display=swap">
+<link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Dots&amp;display=swap"></head>
+  <body class="">
+    <!-- UTILS -->
+    <div class="noise-overlay"></div>
+
+    <!-- PRELOADER -->
+    <div class="loader" style="background-color: transparent; display: none;">
+      <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8a1e356f-e4c9-4025-bca6-29baf4be82a0_320w.png" alt="Torch Marketing" class="loader-logo w-48 md:w-64 h-auto object-contain">
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed flex z-50 text-zinc-50 mix-blend-difference w-full px-8 py-8 top-0 items-center justify-between">
+      <a href="#" id="nav-logo" style="opacity: 0;" class="text-lg md:text-xl font-logo tracking-wide normal-case text-white">
+        Torchmarketing<span class="tm-sup">™</span>
+      </a>
+    </nav>
+
+    <!-- WRAPPER (Z-INDEX 10) -->
+    <div class="wrapper">
+      
+      <!-- HERO -->
+      <section class="h-screen relative flex items-center justify-center overflow-hidden">
+        <!-- New Villa Video Background -->
+        <video class="hero-img w-full h-full object-cover absolute top-0 right-0 bottom-0 left-0 brightness-[0.6]" autoplay="" loop="" muted="" playsinline="" poster="">
+          <source src="https://drive.google.com/uc?export=download&id=1MPLhbfLFvC6nLCuSi3yQQlYQf2T4hEvI" type="video/mp4">
+        </video>
+
+        <div class="text-white text-center mix-blend-difference z-10 px-4 relative">
+          <h1 class="display text-[9vw] md:text-[11vw] leading-[0.9] hero-text overflow-hidden tracking-tighter mb-3">
+            <span class="block translate-y-full">No lead gen. No ads.</span>
+          </h1>
+          <!-- <p class="display text-[4vw] md:text-[5vw] leading-tight tracking-widest text-white/80 hero-tagline overflow-hidden mb-6">
+            <span class="block translate-y-full">No lead gen. No ads.</span>
+          </p> -->
+
+          <div class="mt-8 max-w-xl mx-auto opacity-0 hero-fade">
+            <p class="text-sm font-light uppercase tracking-[0.15em] leading-relaxed mb-8 text-white/90">
+               <br><span style="mix-blend-mode: normal;">Seller appointments for Realtors</span> <br> Pay per held appointment
+            </p>
+            <div class="flex justify-center gap-8">
+              <a href="#contact" class="btn-line uppercase text-xs tracking-widest pb-1">
+                Apply now
+              </a>
+              <a href="#" id="view-framework-btn" class="btn-line text-xs uppercase tracking-widest pb-1">
+                View Framework
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <!-- END WRAPPER -->
+
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // --- SETUP ---
+      gsap.registerPlugin(ScrollTrigger);
+
+      // --- LENIS SCROLL ---
+      const lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          direction: 'vertical',
+          smooth: true,
+      });
+      function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // --- TEXT SPLITTER UTILITY ---
+      function splitTextToWords(element) {
+          const text = element.innerText;
+          const words = text.split(' ');
+          element.innerHTML = '';
+          words.forEach(word => {
+              const wordWrap = document.createElement('span');
+              wordWrap.classList.add('word-wrap');
+              wordWrap.innerHTML = `<span class='word-inner'>${word}&nbsp;</span>`;
+              element.appendChild(wordWrap);
+          });
+      }
+
+      document.querySelectorAll('.split-animate').forEach(el => {
+          if(el.tagName !== 'UL') splitTextToWords(el);
+      });
+
+      // --- INTRO LOADER ---
+      document.body.style.opacity = '1';
+      document.body.style.overflow = 'hidden';
+
+      const loaderLogo = document.querySelector('.loader-logo');
+      const navLogo = document.getElementById('nav-logo');
+      const loader = document.querySelector('.loader');
+
+      const loadTl = gsap.timeline({
+          delay: 1, // Shortened for UX
+          onComplete: () => {
+              gsap.set(navLogo, { opacity: 1 });
+              gsap.set(loader, { display: 'none' });
+              document.body.style.overflow = '';
+              initSite();
+          }
+      });
+
+      loadTl.to(loaderLogo, {
+          y: -50,
+          opacity: 0,
+          duration: 1,
+          ease: 'power4.inOut'
+      })
+      .to(loader, {
+          yPercent: -100,
+          duration: 1,
+          ease: 'power3.inOut'
+      }, '-=0.5');
+
+      function initSite() {
+          // Hero Animations
+          gsap.to('.hero-tagline span', { y: 0, duration: 1, ease: 'power4.out' });
+          gsap.to('.hero-text span', {
+              y: 0,
+              stagger: 0.1,
+              duration: 1.5,
+              ease: 'power4.out',
+              delay: 0.15
+          });
+          gsap.to('.hero-fade', { opacity: 1, duration: 1, delay: 0.8 });
+
+          // Hero Parallax
+          gsap.to('.hero-img', {
+              yPercent: 30,
+              ease: 'none',
+              scrollTrigger: {
+                  trigger: '.hero-img',
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: true
+              }
+          });
+          
+          // Outcomes section animations
+          gsap.utils.toArray('.fade-in-section').forEach((el, i) => {
+              gsap.to(el, {
+                  opacity: 1,
+                  y: 0,
+                  duration: 1,
+                  ease: 'power3.out',
+                  scrollTrigger: {
+                      trigger: '#outcomes',
+                      start: 'top 60%',
+                  },
+                  delay: i * 0.1
+              });
+          });
+
+          // --- CARD STACK ANIMATION ---
+          const cards = gsap.utils.toArray('.card-item');
+          cards.forEach((card, i) => {
+              const nextCard = cards[i+1];
+              if (nextCard) {
+                  gsap.to(card.querySelector('.card-inner'), {
+                      scale: 0.9,
+                      opacity: 0.4,
+                      ease: 'none',
+                      scrollTrigger: {
+                          trigger: nextCard,
+                          start: 'top bottom',
+                          end: 'top 10vh',
+                          scrub: true
+                      }
+                  });
+              }
+          });
+
+          // Footer Parallax Effect
+          gsap.to('#footer-content', {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                  trigger: '.footer-sticky',
+                  start: 'top top', 
+                  scrub: 1
+              }
+          });
+      }
+    </script>
+
+    <script>
+      // Media Manager Logic
+      document.addEventListener('DOMContentLoaded', () => { 
+          const tabs = document.querySelectorAll('.tab-btn'); 
+          const uploadContent = document.getElementById('tab-upload-content'); 
+          const embedContent = document.getElementById('tab-embed-content'); 
+          
+          tabs.forEach(t => { 
+              t.addEventListener('click', () => { 
+                  tabs.forEach(x => { 
+                      x.classList.replace('text-black', 'text-gray-400'); 
+                      x.classList.remove('border-b-2', 'border-black'); 
+                  }); 
+                  t.classList.remove('text-gray-400'); 
+                  t.classList.add('text-black', 'border-b-2', 'border-black'); 
+                  if(t.dataset.target === 'upload') { 
+                      uploadContent.classList.remove('hidden'); 
+                      embedContent.classList.add('hidden'); 
+                  } else { 
+                      uploadContent.classList.add('hidden'); 
+                      embedContent.classList.remove('hidden'); 
+                  } 
+              }); 
+          }); 
+          
+          const fileElem = document.getElementById('file-elem'); 
+          const gallery = document.getElementById('gallery-grid'); 
+          
+          const addMedia = (src, type) => { 
+              const div = document.createElement('div'); 
+              div.className = 'relative aspect-square bg-gray-100 overflow-hidden group rounded-md shadow-sm'; 
+              let content = ''; 
+              if(type === 'video') { 
+                  content = `<video src="${src}" class="w-full h-full object-cover" autoplay muted loop playsinline></video>`; 
+              } else if (type === 'image') { 
+                  content = `<img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" class="w-full h-full object-cover">`; 
+              } else if (type === 'embed') { 
+                  content = `<iframe src="${src}" class="w-full h-full pointer-events-none border-0"></iframe>`; 
+              } 
+              div.innerHTML = `${content}<button class="absolute top-2 right-2 bg-white text-black w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-md rounded-full hover:bg-red-50 hover:text-red-500" onclick="this.parentElement.remove()"><i data-lucide="trash-2" width="14"></i></button>`; 
+              gallery.appendChild(div); 
+              lucide.createIcons(); // Re-init icons for new element
+          }; 
+          
+          fileElem.addEventListener('change', (e) => { 
+              Array.from(e.target.files).forEach(file => { 
+                  const url = URL.createObjectURL(file); 
+                  const type = file.type.startsWith('video') ? 'video' : 'image'; 
+                  addMedia(url, type); 
+              }); 
+          }); 
+          
+          document.getElementById('embed-btn').addEventListener('click', () => { 
+              const url = document.getElementById('embed-input').value; 
+              if(url) { 
+                  let embedUrl = url; 
+                  if(url.includes('youtube.com/watch?v=')) embedUrl = url.replace('watch?v=', 'embed/'); 
+                  if(url.includes('vimeo.com/')) embedUrl = url.replace('vimeo.com/', 'player.vimeo.com/video/'); 
+                  addMedia(embedUrl, 'embed'); 
+                  document.getElementById('embed-input').value = ''; 
+              } 
+          }); 
+      });
+    </script>
+</body></html>

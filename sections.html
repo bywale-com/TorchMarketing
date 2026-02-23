@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torch Marketing | Sections</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+  <style>
+    :root {
+      --c-bg: #E3E1DC;
+      --c-dark: #0F1216;
+      --c-accent: #8E7F70;
+      --font-display: 'Syncopate', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+    }
+    body { background-color: var(--c-bg); color: var(--c-dark); font-family: var(--font-body); margin: 0; overflow-x: hidden; }
+    .wrapper { position: relative; z-index: 10; background-color: var(--c-bg); min-height: 100vh; }
+    .stack-section { padding: 10vh 0; background: var(--c-dark); color: #E3E1DC; position: relative; }
+    .stack-container { width: 100%; max-width: 1400px; margin: 0 auto; position: relative; padding-bottom: 10vh; }
+    .card-item { position: sticky; top: 10vh; height: 80vh; width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 5vh; }
+    .card-inner { width: 90%; height: 100%; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1.2fr; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); }
+    .card-content { padding: 4rem; display: flex; flex-direction: column; justify-content: space-between; background: #1a1a1a; z-index: 2; }
+    .card-img-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s ease; }
+    .card-inner:hover .card-img { transform: scale(1.05); }
+    .display { font-family: var(--font-display); }
+    .serif-display { font-family: var(--font-serif); }
+    .footer-sticky { min-height: 100vh; background: #0f0f0f; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 4rem 1rem; }
+    @media (max-width: 768px) {
+      .card-inner { grid-template-columns: 1fr; }
+      .card-item { top: 5vh; height: 85vh; }
+      .card-img-wrap { height: 40%; order: -1; }
+      .card-content { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- OUTCOMES (CINEMATIC LAYER) -->
+    <section id="outcomes" class="relative min-h-screen flex flex-col items-center justify-center py-24 overflow-hidden bg-slate-900 text-white border-b border-white/10">
+      <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-70 transition-opacity duration-1000">
+        <source src="https://videos.pexels.com/video-files/7034458/7034458-uhd_2560_1440_30fps.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/80 z-0"></div>
+      <div class="relative z-10 max-w-3xl mx-auto text-center px-6">
+        <h2 class="serif-display text-4xl md:text-5xl lg:text-6xl tracking-wide font-light leading-tight mb-8">
+          Predictable Closings.<br>
+          Structured Growth.<br>
+          No Leakage.
+        </h2>
+        <p class="text-white/90 font-light text-base md:text-lg leading-relaxed">
+          Most real estate businesses scale on personality. The elite scale on infrastructure. We install the operating systems that transform inbound interest into controlled revenue.
+        </p>
+      </div>
+    </section>
+
+    <!-- AUTHORITY (Philosophy) -->
+    <section class="py-32 px-6 md:px-20 bg-[var(--c-bg)] relative z-10" id="philosophy">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="relative order-2 md:order-1">
+          <div class="aspect-[3/4] overflow-hidden relative group">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30d1229a-f3d4-4232-bbf2-a34a8301b5aa_1600w.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-100 group-hover:scale-105" alt="">
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none mix-blend-overlay">
+              <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                <source src="https://videos.pexels.com/video-files/3205626/3205626-hd_1920_1080_25fps.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 md:order-2">
+          <div class="text-xs uppercase tracking-[0.3em] text-gray-500 mb-6 flex items-center gap-2">
+            <span class="w-8 h-px bg-gray-400"></span> Philosophy
+          </div>
+          <h2 class="display text-3xl md:text-5xl mb-8 tracking-tight leading-tight">
+            Built for Operators.<br>
+            <span class="text-[var(--c-accent)]">Not Hobbyists.</span>
+          </h2>
+          <p class="text-gray-700 font-light leading-relaxed text-lg mb-10">
+            We work with residential teams who already generate conversations. Our role is simple: eliminate friction between interest and closing.
+          </p>
+          <ul class="space-y-5 text-gray-700 font-medium">
+            <li class="flex items-center gap-3">
+              <i data-lucide="inbox" class="w-4 h-4 text-[var(--c-accent)] shrink-0"></i>
+              Lead Ingestion &amp; Routing
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="git-branch" class="w-4 h-4 text-[var(--c-accent)] shrink-0"></i>
+              Conversion Architecture
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="trending-up" class="w-4 h-4 text-[var(--c-accent)] shrink-0"></i>
+              90-Day Revenue Visibility
+            </li>
+          </ul>
+          <div class="mt-10">
+            <a href="#contact" class="inline-flex items-center gap-3 uppercase text-xs tracking-widest border border-black px-8 py-4 hover:bg-black hover:text-white transition-colors duration-300">
+              Book Strategy Call
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS (Framework Cards) -->
+    <section class="stack-section" id="framework">
+      <div class="text-center mb-24 px-6">
+        <div class="text-xs uppercase tracking-widest mb-4 opacity-50">The System</div>
+        <h2 class="display text-4xl md:text-6xl tracking-tight">THE FRAMEWORK</h2>
+      </div>
+      <div class="stack-container">
+        <div class="card-item">
+          <div class="card-inner">
+            <div class="card-content">
+              <div>
+                <div class="text-4xl display mb-4 text-[var(--c-bg)] opacity-30">01</div>
+                <h3 class="text-2xl md:text-3xl font-semibold tracking-tight">Ingestion</h3>
+              </div>
+              <p class="text-gray-400 font-light text-sm md:text-base leading-relaxed my-6">All inbound sources centralized in one control layer.</p>
+              <a href="#contact" class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors group flex items-center gap-2">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+            <div class="card-img-wrap group">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=2800&amp;auto=format&amp;fit=crop" class="card-img object-cover w-full h-full grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="card-item">
+          <div class="card-inner">
+            <div class="card-content">
+              <div>
+                <div class="text-4xl display mb-4 text-[var(--c-bg)] opacity-30">02</div>
+                <h3 class="text-2xl md:text-3xl font-semibold tracking-tight">Speed</h3>
+              </div>
+              <p class="text-gray-400 font-light text-sm md:text-base leading-relaxed my-6">Immediate structured follow-up across channels.</p>
+              <a href="#contact" class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors group flex items-center gap-2">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+            <div class="card-img-wrap group">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&amp;w=2800&amp;auto=format&amp;fit=crop" class="card-img object-cover w-full h-full grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="card-item">
+          <div class="card-inner">
+            <div class="card-content">
+              <div>
+                <div class="text-4xl display mb-4 text-[var(--c-bg)] opacity-30">03</div>
+                <h3 class="text-2xl md:text-3xl font-semibold tracking-tight">Nurture</h3>
+              </div>
+              <p class="text-gray-400 font-light text-sm md:text-base leading-relaxed my-6">Long-cycle prospects automatically revived.</p>
+              <a href="#contact" class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors group flex items-center gap-2">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+            <div class="card-img-wrap group">
+              <video class="card-img object-cover w-full h-full grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" poster="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&amp;w=2800" playsinline loop muted onmouseover="this.play()" onmouseout="this.pause()">
+                <source src="https://videos.pexels.com/video-files/4394468/4394468-hd_1920_1080_25fps.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="card-item">
+          <div class="card-inner">
+            <div class="card-content">
+              <div>
+                <div class="text-4xl display mb-4 text-[var(--c-bg)] opacity-30">04</div>
+                <h3 class="text-2xl md:text-3xl font-semibold tracking-tight">Forecast</h3>
+              </div>
+              <p class="text-gray-400 font-light text-sm md:text-base leading-relaxed my-6">Pipeline visibility tied to revenue projection.</p>
+              <a href="#contact" class="text-left uppercase tracking-widest text-xs border-b border-white/30 pb-2 w-max hover:text-white transition-colors group flex items-center gap-2">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+            <div class="card-img-wrap group">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&amp;w=2800&amp;auto=format&amp;fit=crop" class="card-img object-cover w-full h-full grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSFORMATION (Manual vs Controlled) -->
+    <section class="py-32 bg-[#E3E1DC] relative z-10 px-6" id="contrast">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-stretch">
+          <div class="bg-white/40 p-10 md:p-12 border border-black/5">
+            <h3 class="display text-sm uppercase tracking-widest text-gray-500 mb-8">Manual business</h3>
+            <ul class="space-y-6 text-gray-600 font-light">
+              <li class="flex items-start gap-3"><i data-lucide="inbox" class="w-4 h-4 text-gray-400 mt-0.5 shrink-0"></i> Leads in inbox</li>
+              <li class="flex items-start gap-3"><i data-lucide="brain" class="w-4 h-4 text-gray-400 mt-0.5 shrink-0"></i> Follow-up memory-based</li>
+              <li class="flex items-start gap-3"><i data-lucide="eye-off" class="w-4 h-4 text-gray-400 mt-0.5 shrink-0"></i> No visibility</li>
+              <li class="flex items-start gap-3"><i data-lucide="calendar-x" class="w-4 h-4 text-gray-400 mt-0.5 shrink-0"></i> Inconsistent months</li>
+            </ul>
+          </div>
+          <div class="bg-[var(--c-dark)] text-[var(--c-bg)] p-10 md:p-12 border border-white/10">
+            <h3 class="display text-sm uppercase tracking-widest text-white/70 mb-8">Controlled business</h3>
+            <ul class="space-y-6 text-white/90 font-light">
+              <li class="flex items-start gap-3"><i data-lucide="layers" class="w-4 h-4 text-[var(--c-accent)] mt-0.5 shrink-0"></i> All sources unified</li>
+              <li class="flex items-start gap-3"><i data-lucide="git-branch" class="w-4 h-4 text-[var(--c-accent)] mt-0.5 shrink-0"></i> Staged pipeline</li>
+              <li class="flex items-start gap-3"><i data-lucide="refresh-cw" class="w-4 h-4 text-[var(--c-accent)] mt-0.5 shrink-0"></i> Automatic reactivation</li>
+              <li class="flex items-start gap-3"><i data-lucide="trending-up" class="w-4 h-4 text-[var(--c-accent)] mt-0.5 shrink-0"></i> Predictable revenue curve</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-sticky" id="contact">
+      <div class="relative z-10 text-center px-4 w-full max-w-4xl">
+        <div class="text-xs uppercase tracking-[0.3em] mb-4 text-gray-500">Ready to move forward?</div>
+        <h2 class="display text-[5vw] leading-none mb-12">LET'S DISCUSS<br>YOUR GOALS</h2>
+        <div class="grid md:grid-cols-2 gap-6 max-w-lg mx-auto w-full">
+          <a href="#" class="group border border-white/20 p-6 hover:bg-white hover:text-black transition-all duration-500">
+            <div class="flex justify-between items-start mb-4">
+              <i data-lucide="calendar" class="w-6 h-6"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+            </div>
+            <div class="text-left text-sm uppercase tracking-widest font-semibold">Book Consultation</div>
+          </a>
+          <a href="#" class="group border border-white/20 p-6 hover:bg-white hover:text-black transition-all duration-500">
+            <div class="flex justify-between items-start mb-4">
+              <i data-lucide="file-plus" class="w-6 h-6"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+            </div>
+            <div class="text-left text-sm uppercase tracking-widest font-semibold">Request Property List</div>
+          </a>
+        </div>
+        <div class="flex justify-center gap-8 mt-20 text-xs uppercase tracking-widest text-gray-500">
+          <a href="#" class="hover:text-white transition-colors">Instagram</a>
+          <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+          <a href="#" class="hover:text-white transition-colors">WhatsApp</a>
+        </div>
+        <div class="mt-12 text-[10px] text-gray-700">© 2025 Torch Marketing. DUBAI, UAE.</div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1546412414-e1885259563a?q=80&amp;w=2800&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none grayscale" alt="">
+    </footer>
+  </div>
+  <script>lucide.createIcons();</script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), direction: 'vertical', smooth: true });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    const cards = gsap.utils.toArray('.card-item');
+    cards.forEach((card, i) => {
+      const next = cards[i+1];
+      if (next) gsap.to(card.querySelector('.card-inner'), { scale: 0.9, opacity: 0.4, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 10vh', scrub: true } });
+    });
+  </script>
+</body>
+</html>
